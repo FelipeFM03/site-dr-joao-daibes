@@ -376,3 +376,126 @@ body {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* Estilo padrão (Desktop) */
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: flex-start; /* Alinha à esquerda no PC */
+}
+
+/* --- CORREÇÕES PARA CELULAR (MOBILE) --- */
+@media (max-width: 768px) {
+
+    /* 1. Ajustar o tamanho do Título Gigante */
+    .hero-title {
+        font-size: 2.2rem !important; /* Diminui de 3.5rem para 2.2rem */
+        line-height: 1.2;
+    }
+    
+    .hero-text {
+        font-size: 1rem; /* Texto de apoio um pouco menor */
+        padding: 0 10px; /* Margem lateral para não colar na borda */
+    }
+
+    /* 2. Arrumar a seção "Sobre" que está espremida */
+    .about-container {
+        flex-direction: column; /* Manda ficar um EM CIMA do outro */
+        text-align: center;     /* Centraliza o texto */
+    }
+
+    /* Garante que a imagem e o texto ocupem a largura total */
+    .about-image, .about-content {
+        width: 100%;
+        flex: none; /* Impede de encolher */
+    }
+
+    /* Arruma a ordem: Foto primeiro, texto depois */
+    .about-image {
+        order: -1; 
+        margin-bottom: 30px;
+    }
+
+    /* 3. Centralizar os botões do início (que você pediu antes) */
+    .hero-buttons {
+        justify-content: center;
+        width: 100%;
+        margin-top: 20px;
+    }
+    
+    /* 4. Ajustar margens gerais para não colar na borda do celular */
+    .container {
+        width: 90%; /* Deixa um respiro nas laterais */
+    }
+}
+
+/* --- CORREÇÃO GERAL DE ZOOM E OVERFLOW --- */
+html, body {
+    max-width: 100%;
+    overflow-x: hidden; /* Impede a rolagem horizontal indesejada */
+}
+
+/* --- REGRAS ESPECÍFICAS PARA CELULAR --- */
+@media screen and (max-width: 900px) {
+
+    /* 1. Arrumar o Título Gigante (Hero) */
+    .hero-title {
+        font-size: 2.2rem !important; /* Força a diminuição da fonte */
+        line-height: 1.2;
+        word-wrap: break-word; /* Quebra palavras longas se precisar */
+    }
+    
+    .hero-text {
+        font-size: 1rem !important;
+        padding: 0 15px;
+    }
+
+    /* 2. Arrumar a seção "Sobre" (Imagem em cima, Texto embaixo) */
+    .about-container {
+        display: flex !important;
+        flex-direction: column !important; /* Manda empilhar */
+        align-items: center;
+        text-align: center;
+        gap: 20px;
+    }
+
+    /* Garante que imagem e texto ocupem a largura certa */
+    .about-image, .about-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: none !important;
+        margin: 0 !important;
+    }
+    
+    .about-image {
+        order: -1; /* Joga a imagem para o topo */
+        margin-bottom: 20px !important;
+    }
+
+    /* 3. Arrumar o Grid de Serviços e Contato para uma coluna só */
+    .services-grid, 
+    .contact-container,
+    .differentials-list {
+        grid-template-columns: 1fr !important; /* Uma coluna única */
+        display: grid !important;
+        gap: 30px;
+    }
+
+    /* 4. Ajustes finos de espaçamento */
+    .container {
+        width: 90% !important;
+        padding: 0 10px;
+    }
+
+    .section-padding {
+        padding: 60px 0 !important; /* Reduz o espaço branco excessivo */
+    }
+    
+    /* 5. Centralizar Botões */
+    .hero-buttons {
+        justify-content: center !important;
+        width: 100%;
+        margin-top: 20px;
+    }
+}
